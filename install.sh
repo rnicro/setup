@@ -98,7 +98,7 @@ if ldd --version 2>&1 | grep -qi musl; then
 
     download $repo/tofi-0.9.1_2.x86_64-musl.xbps "$HOME"
 
-    download h$repo/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
+    download $repo/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
 
 else
 
