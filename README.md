@@ -8,7 +8,7 @@ meant to be used on a fresh installation, with my own preferences, packages, dot
 - installs packages i use
 - downloads my configs and dotfiles
 - sets up my dwl environment
-- configures grub and enables selected services
+- enables selected services
 - downloads packages depending on glibc or musl
 
 ### usage
