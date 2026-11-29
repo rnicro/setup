@@ -17,10 +17,6 @@ sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
 cd "$HOME"
 
-echo "Creating user directories"
-mkdir -p .config/tofi .config/foot .config/velotype
-mkdir -p Downloads Notes Pictures
-
 rnicro=https://github.com/rnicro/setup/raw/refs/heads/main/HOME
 repo=https://github.com/rnicro/Monorepo/releases/download/xbps-repository/
 
@@ -58,6 +54,10 @@ sudo rm -f agetty-tty5
 sudo rm -f agetty-tty6
 
 cd "$HOME"
+
+echo "Creating user directories"
+mkdir -p .config/tofi .config/foot .config/velotype
+mkdir -p Downloads Notes Pictures
 
 echo "Downloading configuration files and dotfiles"
 
