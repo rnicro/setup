@@ -23,3 +23,8 @@ chmod +x install.sh
 some files like `.bashrc` and `.bash_profile` are overwritten.
 
 this is my personal setup, not meant for general usage.
+
+### encrypt & dencrypt data
+
+encrypt - `gpg --symmetric myfile.txt`
+decrypt - `gpg --output myfile.txt --decrypt myfile.txt.gpg`
