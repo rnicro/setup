@@ -100,6 +100,12 @@ if ldd --version 2>&1 | grep -qi musl; then
 
     download $repo/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
 
+    xbps-rindex -a *.xbps
+
+    sudo xbps-install -R . -y aria2-1.37.0_3 brightnessctl-0.5.1_2 linux7.3-7.3.5_1 linux7.3-headers-7.3.5_1 tofi-0.9.1_2 velotype-0.7.8_1 wlsunset-0.4.0_2
+
+    rm *.xbps
+
 else
 
     echo "glibc detected"
