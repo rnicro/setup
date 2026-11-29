@@ -22,10 +22,42 @@ mkdir -p .config/tofi .config/foot .config/velotype
 mkdir -p Downloads Notes Pictures
 
 rnicro=https://github.com/rnicro/setup/raw/refs/heads/main/HOME
+repo=https://github.com/rnicro/Monorepo/releases/download/xbps-repository/
 
 download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
+
+echo "Extracting and configuring dwl"
+tar xf dwl.tar
+rm dwl.tar
+
+cd dwl
+make
+sudo make install
+make clean
+rm config.h
+
+cd "$HOME"
+
+echo "Enabling selected services"
+
+sudo ln -s /etc/sv/tlp /var/service/tlp
+sudo ln -s /etc/sv/dbus /var/service/dbus
+sudo ln -s /etc/sv/elogind /var/service/elogind
+
+sudo usermod -aG bluetooth "$USER"
+
+echo "Removing unused services"
+
+cd /var/service
+
+sudo rm -f agetty-tty3
+sudo rm -f agetty-tty4
+sudo rm -f agetty-tty5
+sudo rm -f agetty-tty6
+
+cd "$HOME"
 
 echo "Downloading configuration files and dotfiles"
 
@@ -45,38 +77,26 @@ download "$rnicro/dwl.tar" "$HOME"
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start-dwl.sh
 
-echo "Extracting and configuring dwl"
-tar xf dwl.tar
-rm dwl.tar
-
-cd dwl
-make
-sudo make install
-make clean
-rm config.h
-
-cd "$HOME"
-
 echo "Downloading optional software"
 
 if ldd --version 2>&1 | grep -qi musl; then
 
     echo "musl detected"
 
-    download https://github.com/rnicro/linux/releases/download/7.3.5_1/linux7.3-7.3.5_1.x86_64-musl.xbps "$HOME"
-    download https://github.com/rnicro/linux/releases/download/7.3.5_1/linux7.3-headers-7.3.5_1.x86_64-musl.xbps "$HOME"
+    download $repo/linux7.3-7.3.5_1.x86_64-musl.xbps "$HOME"
+    download $repo/linux7.3-headers-7.3.5_1.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/velotype/releases/download/0.7.8/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
+    download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/Monorepo/releases/download/xbps-repository/librewolf-161.0_7.x86_64-musl.xbps "$HOME"
+    download $repo/librewolf-161.0_7.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/Monorepo/releases/download/xbps-repository/wlsunset-0.4.0_2.x86_64-musl.xbps "$HOME"
+    download $repo/wlsunset-0.4.0_2.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/brightnessctl/releases/download/0.5.1_2/brightnessctl-0.5.1_2.x86_64-musl.xbps "$HOME"
+    download $repo/brightnessctl-0.5.1_2.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/tofi/releases/download/0.9.1_2/tofi-0.9.1_2.x86_64-musl.xbps "$HOME"
+    download $repo/tofi-0.9.1_2.x86_64-musl.xbps "$HOME"
 
-    download https://github.com/rnicro/aria2/releases/download/1.37.0_3/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
+    download h$repo/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
 
 else
 
@@ -93,27 +113,5 @@ else
     download https://github.com/imputnet/helium-linux/releases/download/0.22.0.1/helium-bin_0.22.0.1-1_amd64.deb "$HOME"
 
 fi
-
-cd "$HOME"
-
-echo "Enabling selected services"
-
-sudo ln -s /etc/sv/tlp /var/service/tlp
-sudo ln -s /etc/sv/dbus /var/service/dbus
-sudo ln -s /etc/sv/elogind /var/service/elogind
-#sudo ln -s /etc/sv/bluetoothd /var/service
-
-sudo usermod -aG bluetooth "$USER"
-
-echo "Removing unused services"
-
-cd /var/service
-
-sudo rm -f agetty-tty3
-sudo rm -f agetty-tty4
-sudo rm -f agetty-tty5
-sudo rm -f agetty-tty6
-
-cd "$HOME"
 
 echo "Setup complete. Review ~/todo for remaining tasks."
