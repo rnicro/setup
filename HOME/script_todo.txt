@@ -1,31 +1,13 @@
-## Full-installation script
+## script
 
 - [ ] Make it do installation of OS
   - [ ] remember that bs wpa\_suppliant, add network suid scan & list
 - [ ] use systemd-boot or any other bootloader
 
-
-## Script
-
 - [ ] Every `> /dev/null` & add detailed `echo` messages
 - [ ] the optional packages are always becomes latest
 
 
-## Other projects
+find a fken place for money
 
-- [ ] make monorepo (also make it a xbps repo)
-  - [ ] compile brightnessctl, aria, dwl, 
-
-
-## Linux things
-
-- [ ] try labwc, noctalia, and other wl compositors
-
-
-find a fken place to hide money
-
-convert config.def.h of dwl into a patch?
-
-add ublock filter list to lw
-
-upload librewolf.tar
+- [ ] read books
