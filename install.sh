@@ -24,16 +24,6 @@ download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
 
-echo "Extracting and configuring dwl"
-tar xf dwl.tar
-rm dwl.tar
-
-cd dwl
-make
-sudo make install
-make clean
-rm config.h
-
 cd "$HOME"
 
 echo "Enabling selected services"
@@ -75,7 +65,19 @@ download "$rnicro/todo" "$HOME"
 download "$rnicro/dwl.tar" "$HOME"
 
 chmod +x .config/tofi/tofi-status.sh
-chmod +x start-dwl.sh
+chmod +x start.sh
+
+echo "Extracting and configuring dwl"
+tar xf dwl.tar
+rm dwl.tar
+
+cd dwl
+make
+sudo make install
+make clean
+rm config.h
+
+cd $HOME
 
 echo "Downloading optional software"
 
