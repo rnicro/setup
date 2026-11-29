@@ -1,2 +1,2 @@
-[ "$(tty)" = "/dev/tty1" ] && exec "$HOME/start-dwl.sh" >/dev/null
+[ "$(tty)" = "/dev/tty1" ] && exec "$HOME/start.sh" >/dev/null
 [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
