@@ -47,7 +47,7 @@ cd "$HOME"
 
 echo "Creating user directories"
 mkdir -p .config/tofi .config/foot .config/velotype
-mkdir -p Downloads Notes Pictures
+mkdir -p Downloads/Memes Documents/Notes Pictures
 
 echo "Downloading configuration files and dotfiles"
 
