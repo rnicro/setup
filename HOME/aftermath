@@ -1,2 +1,2 @@
 -[ ] Change /etc/fstab, add noatime,commit=60
--[ ] configure GRUB
+-[ ] configure GRUB, or whatever bootloader
