@@ -61,7 +61,7 @@ download "$rnicro/.config/velotype/config.toml" "$HOME/.config/velotype"
 
 download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
-download "$rnicro/todo" "$HOME"
+download "$rnicro/aftermath" "$HOME"
 download "$rnicro/dwl.tar" "$HOME"
 
 chmod +x .config/tofi/tofi-status.sh
@@ -122,4 +122,4 @@ else
 
 fi
 
-echo "Setup complete. Review ~/todo for remaining tasks."
+echo "Setup complete. Review ~/aftermath for remaining tasks."
