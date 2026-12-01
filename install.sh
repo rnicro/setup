@@ -109,7 +109,7 @@ else
 
     xbps-rindex -a *.xbps 
     
-    sudo xbps-install -R . -y aria2-1.37.0_1 brightnessctl-0.5.1_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 dwl-0.9_1
+    sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 dwl-0.9_1
     
     echo "Downloading helium browser"
     download https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-bin_0.22.5.1-1_amd64.deb "$HOME"
