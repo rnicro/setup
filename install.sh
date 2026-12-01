@@ -47,7 +47,7 @@ cd "$HOME"
 
 echo "Creating user directories"
 mkdir -p .config/tofi .config/foot .config/velotype
-mkdir -p Downloads Notes Pictures
+mkdir -p Downloads Pictures
 
 echo "Downloading configuration files and dotfiles"
 
@@ -63,13 +63,16 @@ download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
 download "$rnicro/dwl.tar" "$HOME"
+download "$rnicro/notes.tar" "$HOME"
 
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
 
 echo "Extracting and configuring dwl"
 tar xf dwl.tar
+tar xf notes.tar
 rm dwl.tar
+rm notes.tar
 
 cd dwl
 make
