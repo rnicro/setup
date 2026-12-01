@@ -61,7 +61,6 @@ download "$rnicro/.config/velotype/config.toml" "$HOME/.config/velotype"
 download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
-download "$rnicro/dwl.tar" "$HOME"
 download "$rnicro/notes.tar.gpg" "$HOME"
 
 chmod +x .config/tofi/tofi-status.sh
