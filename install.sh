@@ -67,10 +67,6 @@ download "$rnicro/notes.tar.gpg" "$HOME"
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
 
-echo "Extracting and configuring dwl"
-tar xf notes.tar.gpg
-rm notes.tar.gpg
-
 echo "Downloading optional software"
 
 if ldd --version 2>&1 | grep -qi musl; then
