@@ -109,7 +109,7 @@ else
     download https://github.com/xdeb-org/xdeb/raw/refs/heads/master/xdeb "$HOME/xdeb"
     chmod +x xdeb/xdeb
 
-    download https://github.com/rnicro/repo/releases/download/xbps-build-92-1/wlsunset-0.4.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-91-1/velotype-0.7.8_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-90-1/tofi-0.9.1_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-terminfo-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-85-1/dwl-0.9_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-84-1/aria2-1.37.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-83-1/brightnessctl-0.5.1_1.x86_64.xbps
+    aria2c -x5 -s5 -k1M https://github.com/rnicro/repo/releases/download/xbps-build-92-1/wlsunset-0.4.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-91-1/velotype-0.7.8_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-90-1/tofi-0.9.1_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-terminfo-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-85-1/dwl-0.9_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-84-1/aria2-1.37.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-83-1/brightnessctl-0.5.1_1.x86_64.xbps
 
     udo xbps-install -R . -y aria2-1.37.0_1 brightnessctl-0.5.1_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
     
