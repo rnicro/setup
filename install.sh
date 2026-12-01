@@ -63,16 +63,16 @@ download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
 download "$rnicro/dwl.tar" "$HOME"
-download "$rnicro/notes.tar" "$HOME"
+download "$rnicro/notes.tar.gpg" "$HOME"
 
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
 
 echo "Extracting and configuring dwl"
 tar xf dwl.tar
-tar xf notes.tar
+tar xf notes.tar.gpg
 rm dwl.tar
-rm notes.tar
+rm notes.tar.gpg
 
 cd dwl
 make
