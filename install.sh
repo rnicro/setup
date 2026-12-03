@@ -23,6 +23,8 @@ download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
 
+repo=https://github.com/rnicro/repo/releases/download/xbps-build-93-1
+
 cd "$HOME"
 
 echo "Enabling selected services"
@@ -72,24 +74,24 @@ if ldd --version 2>&1 | grep -qi musl; then
 
     echo "musl detected"
 
-    # download $repo/linux7.3-7.3.5_1.x86_64-musl.xbps "$HOME"
-    # download $repo/linux7.3-headers-7.3.5_1.x86_64-musl.xbps "$HOME"
+    # download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
+    # download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
 
     # download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/librewolf-161.0_7.x86_64-musl.xbps "$HOME"
+    # download $repo/librewolf-161.0_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/wlsunset-0.4.0_2.x86_64-musl.xbps "$HOME"
+    # download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/brightnessctl-0.5.1_2.x86_64-musl.xbps "$HOME"
+    # download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/tofi-0.9.1_2.x86_64-musl.xbps "$HOME"
+    # download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/aria2-1.37.0_3.x86_64-musl.xbps "$HOME"
+    # download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
 
     # xbps-rindex -a *.xbps
 
-    # sudo xbps-install -R . -y aria2-1.37.0_3 brightnessctl-0.5.1_2 linux7.3-7.3.5_1 linux7.3-headers-7.3.5_1 tofi-0.9.1_2 velotype-0.7.8_1 wlsunset-0.4.0_2
+    # sudo xbps-install -R . -y aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
 
     # rm *.xbps
 
@@ -104,7 +106,15 @@ else
     download https://github.com/xdeb-org/xdeb/raw/refs/heads/master/xdeb "$HOME/xdeb"
     chmod +x xdeb/xdeb
 
-    aria2c -x5 -s5 -k1M https://github.com/rnicro/repo/releases/download/xbps-build-92-1/wlsunset-0.4.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-91-1/velotype-0.7.8_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-90-1/tofi-0.9.1_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-88-1/foot-terminfo-1.28.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-85-1/dwl-0.9_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-84-1/aria2-1.37.0_1.x86_64.xbps https://github.com/rnicro/repo/releases/download/xbps-build-83-1/brightnessctl-0.5.1_1.x86_64.xbps
+    aria2c -x5 -s5 -k1M \
+        "$repo/wlsunset-0.4.0_1.x86_64.xbps" \
+        "$repo/velotype-0.7.8_1.x86_64.xbps" \
+        "$repo/tofi-0.9.1_1.x86_64.xbps" \
+        "$repo/foot-1.28.0_1.x86_64.xbps" \
+        "$repo/foot-terminfo-1.28.0_1.x86_64.xbps" \
+        "$repo/dwl-0.9_1.x86_64.xbps" \
+        "$repo/aria2-1.37.0_1.x86_64.xbps" \
+        "$repo/brightnessctl-0.5.1_1.x86_64.xbps"
 
     xbps-rindex -a *.xbps 
     
