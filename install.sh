@@ -74,26 +74,26 @@ if ldd --version 2>&1 | grep -qi musl; then
 
     echo "musl detected"
 
-    # download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
-    # download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
+    download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
+    download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
+    download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/librewolf-161.0_1.x86_64-musl.xbps "$HOME"
+    download $repo/librewolf-161.0_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
+    download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
+    download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
+    download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
 
-    # download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
+    download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
 
-    # xbps-rindex -a *.xbps
+    xbps-rindex -a *.xbps
 
-    # sudo xbps-install -R . -y aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
+    sudo xbps-install -R . -y aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
 
-    # rm *.xbps
+    rm *.xbps
 
 else
 
