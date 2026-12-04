@@ -10,8 +10,8 @@ fi
 echo "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy pipewire wireplumber vim yazi elogind grim libspa-bluetooth bluez polkit \
-mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp wlroots0.20-devel make pkg-config \
-gcc noto-fonts-ttf intel-ucode gnupg
+    mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp wlroots0.20-devel make pkg-config \
+    gcc noto-fonts-ttf intel-ucode gnupg
 
 sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
@@ -70,59 +70,16 @@ chmod +x start.sh
 
 echo "Downloading optional software"
 
-if ldd --version 2>&1 | grep -qi musl; then
-
-    echo "musl detected"
-
-    download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
-    download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/librewolf-161.0_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
-
-    download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
-
-    xbps-rindex -a *.xbps
-
-    sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
-
-    rm *.xbps
-
-else
-
-    echo "glibc detected"
-
-    sudo xbps-install -Sy curl xz
-
-    mkdir -p xdeb
-
-    download https://github.com/xdeb-org/xdeb/raw/refs/heads/master/xdeb "$HOME/xdeb"
-    chmod +x xdeb/xdeb
-
-    aria2c -x5 -s5 -k1M \
-        "$repo/wlsunset-0.4.0_1.x86_64.xbps" \
-        "$repo/velotype-0.7.8_1.x86_64.xbps" \
-        "$repo/tofi-0.9.1_1.x86_64.xbps" \
-        "$repo/foot-1.28.0_1.x86_64.xbps" \
-        "$repo/foot-terminfo-1.28.0_1.x86_64.xbps" \
-        "$repo/dwl-0.9_1.x86_64.xbps" \
-        "$repo/aria2-1.37.0_1.x86_64.xbps" \
-        "$repo/brightnessctl-0.5.1_1.x86_64.xbps"
-
-    xbps-rindex -a *.xbps 
-    
-    sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 dwl-0.9_1
-    
-    echo "Downloading helium browser"
-    download https://github.com/imputnet/helium-linux/releases/download/0.22.5.1/helium-bin_0.22.5.1-1_amd64.deb "$HOME"
-
-fi
+download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
+download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
+download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
+download $repo/librewolf-161.0_1.x86_64-musl.xbps "$HOME"
+download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
+download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
+download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
+download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
+xbps-rindex -a *.xbps
+sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1
+rm *.xbps
 
 echo "Setup complete. Review ~/aftermath for remaining tasks."
