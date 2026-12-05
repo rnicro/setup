@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-#IGNORE IT#
+
+
+### IGNORE IT ###
+
+
 # Personal Void Linux installer for rnicro's HP Pavilion x360 setup.
 # Run as root from a UEFI-booted Void live ISO.
 # Based on the user's previous installer and Void's documented chroot workflow.
