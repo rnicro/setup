@@ -1,6 +1,6 @@
-# void linux setup
+# void linux (musl) setup
 
-personal setup script for void linux.
+personal setup script for void linux (musl).
 
 meant to be used on a fresh installation, with my own preferences, packages, dotfiles and system configuration.
 
@@ -27,4 +27,5 @@ this is my personal setup, not meant for general usage.
 ### encrypt & dencrypt data
 
 encrypt - `gpg --symmetric myfile.txt`
+
 decrypt - `gpg --output myfile.txt --decrypt myfile.txt.gpg`
