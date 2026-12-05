@@ -68,6 +68,7 @@ download "$rnicro/aftermath" "$HOME"
 download "$rnicro/notes.tar.gpg" "$HOME"
 download "$rnicro/meme.tar.xz.gpg" "$HOME/Downloads"
 
+rm .bash_logout .inputrc
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
 
