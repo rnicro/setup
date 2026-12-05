@@ -19,6 +19,8 @@ cd "$HOME"
 
 rnicro=https://github.com/rnicro/setup/raw/refs/heads/main/HOME
 
+#assume aria2 is already installed for downloading the script.
+
 download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
