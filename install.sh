@@ -66,6 +66,7 @@ download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
 download "$rnicro/notes.tar.gpg" "$HOME"
+download "$rnicro/meme.tar.xz.gpg" "$HOME/Downloads"
 
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
