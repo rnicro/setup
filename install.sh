@@ -10,8 +10,8 @@ fi
 echo "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy pipewire wireplumber vim yazi elogind grim libspa-bluetooth bluez polkit \
-    mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp wlroots0.20-devel make pkg-config \
-    gcc noto-fonts-ttf intel-ucode gnupg
+    mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp \
+    noto-fonts-ttf intel-ucode gnupg
 
 sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
