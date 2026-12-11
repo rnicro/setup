@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <labwc_config>
-  <theme><name>noctalia</name></theme>
+  <theme><name>theme</name></theme>
 
   <core><gap>10</gap></core>
   <desktops number="5" popupTime="500" prefix="ws" />
